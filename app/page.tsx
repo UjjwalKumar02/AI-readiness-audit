@@ -46,12 +46,14 @@ export default function Home() {
         <h2 className="mb-2 text-center text-2xl tracking-tight">
           AI Readiness Test
         </h2>
+
         <input
           ref={urlRef}
           type="text"
           className="outline-none border border-gray-200 bg-sky-50 py-1 rounded-lg min-w-56 px-3 text-md"
           placeholder="Enter URL"
-        ></input>
+        />
+
         <button
           disabled={loading}
           onClick={handleAnalyze}

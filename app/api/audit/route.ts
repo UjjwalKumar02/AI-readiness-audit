@@ -13,15 +13,11 @@ export async function POST(req: NextRequest) {
       return Response.json({ error: "Invalid URL" });
     }
 
-    // fetch website
     const res = await fetch(url);
     const html = await res.text();
-
-    // extract text
     const $ = cheerio.load(html);
     const text = $("body").text().replace(/\s+/g, " ").slice(0, 8000);
 
-    // call Gemini
     const prompt = `
 You are a helping AI website auditor.
 
